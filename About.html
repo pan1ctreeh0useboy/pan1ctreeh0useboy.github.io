@@ -1,166 +1,107 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>!About!</title>
   <link rel="preload" href="assets/inconsolata-COBzwqDs.ttf" as="font" type="font/ttf" crossorigin>
   <style>
     @font-face {
-      font-family: 'Inconsolata';
-      src: url('assets/inconsolata-COBzwqDs.ttf') format('truetype');
-      font-display: optional;
-    }
-
-    @font-face {
-      font-family: 'Inconsolata Fallback';
-      src: local('Courier New'), local('Liberation Mono');
-      size-adjust: 83.33%;
-    }
-
-    html, body {
-      height: 100%;
-      margin: 0;
-      background: #000;
+      font-family: Inconsolata;
+      src: url("assets/inconsolata-COBzwqDs.ttf") format("truetype");
+      font-display: swap;
     }
 
     body {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    /* 外框（16:9，高 = 100vh）*/
-    .frame {
-      --copy-font-size: 0.7vw;
-      --copy-line-height: 0.6vw;
-      --gif-left: calc(72.1 / 1920 * 100vw);
-      height: 100vh;
-      width: calc(100vh * 16 / 9);
-      box-sizing: border-box;
-      border: 2px solid transparent;
-      position: relative;
-      background: transparent;
-      overflow: hidden;
-    }
-
-    /* 内侧 32px 边距线 */
-    .frame::after {
-      content: "";
-      position: absolute;
-      top: 32px;
-      left: 32px;
-      right: 32px;
-      bottom: 32px;
-      border: 1px solid transparent;
-      pointer-events: none;
-    }
-
-    /* About / Back 文本（压线） */
-    .label {
-      position: absolute;
-      font-family: 'Inconsolata', 'Inconsolata Fallback', monospace;
-      font-size: 0.7vw;
-      line-height: 0.6vw;
-      color: #fff;
-      white-space: nowrap;
-    }
-    .about { top: 32px; left: 32px; }
-    .back  { top: 32px; right: 32px; text-decoration:  none;}
-
-    /* Back hover 效果 */
-    .back:hover {
-      color: #fff;                 /* 文字白色 */
-      background-color: blue; /* 蓝底 */
-      text-decoration: none;       /* hover 时无下划线 */
-      cursor: pointer;
-    }
-    /* 红色参考线（按 16:9 矩形相对位置） */
-    .h-line {
-      position: absolute;
-      top: calc(128.3 / 1080 * 100%);
-      left: 0;
-      width: 100%;
-      height: 1px;
-      background: transparent;
-      z-index: 1;
-    }
-    .v-line {
-      position: absolute;
-      left: calc(93.1 / 1920 * 100%);
-      top: 0;
-      width: 1px;
-      height: 100%;
-      background: transparent;
-      z-index: 1;
-    }
-
-    /* 焦点文字组修改为 fixed-text */
-    .fixed-text {
-      position: absolute;
-      top: calc(128.3 / 1080 * 100%);        /* 与红色水平线 y 相同 -> 上边缘压紧该线 */
-      left: calc(93.1 / 1920 * 100%);       /* 与红色垂直线 x 相同 -> 左边缘在垂直线处（右侧起点） */
-
-      z-index: 2;                            /* 文字盖在红线之上，若需看见线可降 z-index */
-      font-family: 'Inconsolata', 'Inconsolata Fallback', monospace;
-      font-size: var(--copy-font-size);
-      line-height: var(--copy-line-height);
-      color: white;
-      white-space: nowrap;
-      text-align: left;
-      background: transparent;
-      padding-left: 0;                       /* 如需与垂直线有间距可改此处 */
       margin: 0;
+      padding-block: 10vh;
+      padding-block: 10svh;
+      background: #000;
+      color: #fff;
+      font: 16pt/1 Inconsolata, monospace;
     }
 
-    /* 可选：限制最大宽度，避免超出框体 */
-    .fixed-text { max-width: calc(100% - calc(93.1 / 1920 * 100%) - 32px); }
-
-    /* 小屏调整（必要时） */
-    @media (max-width: 500px) {
-      .frame {
-        --copy-font-size: 1.6vw;
-        --copy-line-height: 1.3vw;
-      }
+    main {
+      width: 80vw;
+      min-height: 80vh;
+      min-height: 80svh;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
     }
 
-    .gif-element {
-      position: absolute;
-      top: calc(130.3 / 1080 * 100vh + 2 * var(--copy-line-height));
-      left: var(--gif-left);
-      font-size: var(--copy-font-size);
-      /* 正文有 65 个字符，Inconsolata 每个字符宽 0.5em。 */
-      width: min(32.5em, 61vw, max(0px, 100% - var(--gif-left) - 30px));
-      z-index: 2;
+    h1 {
+      margin: 0 0 11.2pt;
+      font: inherit;
     }
 
-    .gif-element img {
+    .design-title {
+      width: max-content;
+      margin: 0 0 0.85em;
+      font-size: calc(80vw / var(--title-width-in-em, 17.5));
+      white-space: nowrap;
+    }
+
+    .description {
+      margin: 0;
+      padding-block: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .animation {
       display: block;
-      width: 100%;
-      height: auto;
+      width: var(--last-line-width, 100%);
+      max-width: 100%;
+      height: 14pt;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="label about">ABOUT</div>
-    <a class="label back" href="https://pan1ctreeh0useboy.github.io/">Back</a>
-
-    <!-- 红色参考线 -->
-    <div class="h-line"></div>
-    <div class="v-line"></div>
-
-    <!-- 焦点文字组：上边缘压紧红色水平线，位于垂直线右侧起点 -->
-    <div class="fixed-text">
-Motion design/Graphic Design<br>
-The only way you can learn about me is by engaging with my works.
+  <main>
+    <div>
+      <h1>ABOUT</h1>
+      <p class="design-title">Motion design/Graphic design</p>
+      <p class="description">The only way you can learn about me is by engaging with my works.</p>
+      <img class="animation" src="l05.gif" alt="" width="532" height="24" fetchpriority="high">
     </div>
+    <a href="./">Back</a>
+  </main>
 
-    <!-- GIF 元素 -->
-    <div class="gif-element">
-      <img src="l05.gif" alt="Animated GIF" width="532" height="24" fetchpriority="high">
-    </div>
-  </div>
+  <script>
+    const title = document.querySelector(".design-title");
+    const description = document.querySelector(".description");
+    const animation = document.querySelector(".animation");
+    const range = document.createRange();
+    range.selectNodeContents(description);
 
+    function alignAnimation() {
+      const lines = range.getClientRects();
+      const lastLine = lines[lines.length - 1];
+      if (lastLine) animation.style.setProperty("--last-line-width", lastLine.width + "px");
+    }
+
+    function fitContent() {
+      const fontSize = parseFloat(getComputedStyle(title).fontSize);
+      const titleWidth = title.getBoundingClientRect().width;
+      title.style.setProperty("--title-width-in-em", titleWidth / fontSize);
+      alignAnimation();
+    }
+
+    fitContent();
+    new ResizeObserver(alignAnimation).observe(description);
+    document.fonts.ready.then(fitContent);
+  </script>
 </body>
 </html>
